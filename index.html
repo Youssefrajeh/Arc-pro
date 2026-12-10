@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARC Prosthetics &amp; Mobility</title>
+<meta name="description" content="ARC Prosthetics & Mobility, Damascus. Custom prosthetic limbs. Book an appointment online.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap bar">
+    <a href="#top" class="logo" aria-label="ARC"><img src="logo.svg" alt="" width="30" height="29"><span>RC</span></a>
+    <nav class="nav">
+      <a href="#services" data-t="navServices"></a>
+      <a href="#process" data-t="navProcess"></a>
+      <a href="#about" data-t="navAbout"></a>
+      <button type="button" id="langBtn" class="lang" data-t="langBtn"></button>
+      <a href="#book" class="btn" data-t="navBook"></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="kicker light" data-t="heroKicker"></div>
+      <h1 data-t="heroTitle"></h1>
+      <p data-t="heroText"></p>
+      <div class="actions">
+        <a href="#book" class="btn big" data-t="heroBook"></a>
+        <a class="btn ghost big wa-link" target="_blank" rel="noopener" data-t="heroWa"></a>
+      </div>
+    </div>
+    <div class="hero-mark" aria-hidden="true"><img src="logo.svg" alt="" width="220" height="212"></div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="wrap">
+    <h2 data-t="servicesTitle"></h2>
+    <p class="lead" data-t="servicesText"></p>
+    <div class="cards">
+      <article class="card"><span class="num">01</span><h3 data-t="s1t"></h3><p data-t="s1p"></p></article>
+      <article class="card"><span class="num">02</span><h3 data-t="s2t"></h3><p data-t="s2p"></p></article>
+      <article class="card"><span class="num">03</span><h3 data-t="s3t"></h3><p data-t="s3p"></p></article>
+      <article class="card"><span class="num">04</span><h3 data-t="s4t"></h3><p data-t="s4p"></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="section tint">
+  <div class="wrap">
+    <h2 data-t="processTitle"></h2>
+    <div class="steps">
+      <div class="stepbox"><div class="steplabel"><span data-t="step"></span> 1</div><h3 data-t="p1t"></h3><p data-t="p1p"></p></div>
+      <div class="stepbox"><div class="steplabel"><span data-t="step"></span> 2</div><h3 data-t="p2t"></h3><p data-t="p2p"></p></div>
+      <div class="stepbox"><div class="steplabel"><span data-t="step"></span> 3</div><h3 data-t="p3t"></h3><p data-t="p3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="wrap about">
+    <div class="kicker" data-t="aboutKicker"></div>
+    <h2>Ahmad Rajeh · أحمد راجح</h2>
+    <div class="role" data-t="aboutRole"></div>
+    <p class="lead" data-t="aboutText"></p>
+  </div>
+</section>
+
+<section id="book" class="section tint">
+  <div class="wrap book-grid">
+    <div>
+      <h2 data-t="bookTitle"></h2>
+      <p class="lead" data-t="bookText"></p>
+    </div>
+    <form id="bookForm" class="form" novalidate>
+      <label><span data-t="fName"></span><input name="name" required maxlength="100" autocomplete="name"></label>
+      <label><span data-t="fPhone"></span><input name="phone" required maxlength="30" type="tel" dir="ltr" autocomplete="tel"></label>
+      <label><span data-t="fEmail"></span><input name="email" type="email" maxlength="120" dir="ltr" autocomplete="email"></label>
+      <label><span data-t="fService"></span>
+        <select name="service">
+          <option value="lower" data-t="optLower"></option>
+          <option value="upper" data-t="optUpper"></option>
+          <option value="fitting" data-t="optFitting"></option>
+          <option value="repair" data-t="optRepair"></option>
+          <option value="other" data-t="optOther"></option>
+        </select>
+      </label>
+      <fieldset>
+        <legend data-t="fDate"></legend>
+        <div id="days" class="days"></div>
+      </fieldset>
+      <fieldset>
+        <legend data-t="fTime"></legend>
+        <div id="slots" class="slots"><p class="muted" data-t="pickDay"></p></div>
+      </fieldset>
+      <label><span data-t="fNotes"></span><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+      <p id="formMsg" class="msg" role="alert"></p>
+      <button type="submit" class="btn big" id="submitBtn" data-t="fSubmit"></button>
+    </form>
+    <div id="done" class="done" hidden>
+      <h3 data-t="okTitle"></h3>
+      <p data-t="okText"></p>
+      <a id="doneWa" class="btn" target="_blank" rel="noopener" data-t="okWa"></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section dark">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 data-t="contactTitle"></h2>
+      <p class="lead" data-t="contactText"></p>
+    </div>
+    <ul class="contact-list">
+      <li><span data-t="cPhone"></span><a class="tel-link wa-num" dir="ltr"></a></li>
+      <li><span data-t="cEmail"></span><a class="mail-link" dir="ltr"></a></li>
+      <li><span>Instagram</span><a class="ig-link" target="_blank" rel="noopener" dir="ltr">@arc.prosthetic</a></li>
+      <li><span>Facebook</span><a class="fb-link" target="_blank" rel="noopener">ARC Prosthetic</a></li>
+      <li><span data-t="cLocation"></span><b data-t="location"></b></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">© <span id="year"></span> <span data-t="footer"></span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
