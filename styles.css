@@ -178,7 +178,14 @@ legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
 .contact-list span{font-size:14px;color:#8fb8ea}
 .contact-list a,.contact-list b{color:#fff;font-size:18px;font-weight:500;text-decoration:none}
 .contact-list a:hover{color:#8fb8ea}
-.footer{background:#0d182b;color:#8fa0bb;text-align:center;padding:24px;font-size:14px}
+.footer{background:#0d182b;color:#8fa0bb;padding:20px 0;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.foot p{margin:0}
+.social{list-style:none;margin:0;padding:0;display:flex;gap:10px}
+.social a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #2a3c5e;color:var(--soft);transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--ease)}
+.social a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-3px)}
+.social svg{width:20px;height:20px;fill:currentColor}
+.social svg .st{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 
 /* Responsive */
 @media (max-width:900px){
@@ -202,6 +209,7 @@ legend{font-weight:500;font-size:15px;margin-bottom:8px;padding:0}
   .nav .btn{padding:10px 14px}
   .big-phone{font-size:28px}
   .done{padding:24px}
+  .foot{flex-direction:column-reverse;text-align:center}
   .section{padding:72px 0}
   .services{grid-template-columns:1fr;gap:32px}
   .steps{grid-template-columns:1fr;gap:28px}
