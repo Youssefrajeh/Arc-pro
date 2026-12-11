@@ -1,7 +1,7 @@
 window.ARC_TEXT = {
   en: {
     navServices: "Services", navProcess: "How it works", navAbout: "About", navBook: "Book an appointment", langBtn: "العربية",
-    heroKicker: "PROSTHETICS & MOBILITY · DAMASCUS",
+    heroPlace: "Prosthetics clinic in Damascus",
     heroTitle: "Move through life with confidence.",
     heroText: "Custom prosthetic limbs, fitted and adjusted by a specialist who follows you from the first assessment to your first steps and beyond.",
     heroBook: "Book an appointment", heroWa: "WhatsApp us",
@@ -22,6 +22,8 @@ window.ARC_TEXT = {
     bookText: "Choose a day and time. We will confirm your appointment by phone or WhatsApp.",
     fName: "Full name", fPhone: "Phone / WhatsApp", fEmail: "Email (optional)", fService: "Service",
     optLower: "Lower-limb prosthesis", optUpper: "Upper-limb prosthesis", optFitting: "Fitting / adjustment", optRepair: "Repair / follow-up", optOther: "Other / consultation",
+    formStep1: "Choose a time", formStep2: "Your details", summary: "Your appointment:",
+    hoursAll: "Open every day", hoursExcept: "Open every day except {days}",
     fDate: "Day", fTime: "Time", fNotes: "Notes (optional)", fSubmit: "Request appointment",
     pickDay: "Choose a day first", noSlots: "No free times on this day. Please pick another day.", loading: "Loading…",
     closed: "Closed",
@@ -36,7 +38,7 @@ window.ARC_TEXT = {
   },
   ar: {
     navServices: "خدماتنا", navProcess: "كيف نعمل", navAbout: "من نحن", navBook: "احجز موعدًا", langBtn: "English",
-    heroKicker: "أطراف صناعية وحركة · دمشق",
+    heroPlace: "عيادة أطراف صناعية في دمشق",
     heroTitle: "تحرّك في حياتك بثقة.",
     heroText: "أطراف صناعية مصممة خصيصًا لك، يركّبها ويضبطها أخصائي يرافقك من التقييم الأول حتى خطواتك الأولى وما بعدها.",
     heroBook: "احجز موعدًا", heroWa: "راسلنا على واتساب",
@@ -57,6 +59,8 @@ window.ARC_TEXT = {
     bookText: "اختر اليوم والوقت، وسنؤكد موعدك عبر الهاتف أو واتساب.",
     fName: "الاسم الكامل", fPhone: "الهاتف / واتساب", fEmail: "البريد الإلكتروني (اختياري)", fService: "الخدمة",
     optLower: "طرف سفلي", optUpper: "طرف علوي", optFitting: "تركيب / ضبط", optRepair: "صيانة / متابعة", optOther: "أخرى / استشارة",
+    formStep1: "اختر الموعد", formStep2: "بياناتك", summary: "موعدك:",
+    hoursAll: "مفتوح كل يوم", hoursExcept: "مفتوح كل يوم ما عدا {days}",
     fDate: "اليوم", fTime: "الوقت", fNotes: "ملاحظات (اختياري)", fSubmit: "اطلب الموعد",
     pickDay: "اختر اليوم أولًا", noSlots: "لا توجد أوقات متاحة في هذا اليوم. اختر يومًا آخر.", loading: "جارٍ التحميل…",
     closed: "مغلق",

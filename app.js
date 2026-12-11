@@ -22,8 +22,54 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $$("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+    $$(".hero h1, .section h2[data-t]").forEach(splitWords);
     renderDays();
+    renderHours();
+    renderSummary();
     if (selectedDate) loadSlots(selectedDate);
+  }
+
+  // Wrap each word in a span so headings can reveal word by word
+  function splitWords(el) {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = "";
+    el.setAttribute("aria-label", words.join(" "));
+    words.forEach((w, i) => {
+      const s = document.createElement("span");
+      s.className = "w";
+      s.setAttribute("aria-hidden", "true");
+      s.style.setProperty("--w", i);
+      s.textContent = w;
+      el.append(s, i < words.length - 1 ? " " : "");
+    });
+    el.classList.add("split-words");
+  }
+
+  function dayName(i, style) {
+    // 2023-01-01 was a Sunday, so day i of that week has getDay() === i
+    return new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", { weekday: style }).format(new Date(2023, 0, 1 + i));
+  }
+
+  function renderHours() {
+    const el = $("#hours");
+    if (!el) return;
+    const closed = [0, 1, 2, 3, 4, 5, 6].filter((i) => !C.openDays.includes(i)).map((i) => dayName(i, "long"));
+    const sep = lang === "ar" ? "، " : ", ";
+    const days = closed.length ? t("hoursExcept").replace("{days}", closed.join(sep)) : t("hoursAll");
+    el.textContent = `${days}${sep}${C.openFrom}–${C.openUntil}`;
+  }
+
+  function renderSummary() {
+    const el = $("#summary");
+    if (!el) return;
+    if (!selectedDate || !selectedTime) { el.hidden = true; return; }
+    const [y, m, d] = selectedDate.split("-").map(Number);
+    const when = new Intl.DateTimeFormat(lang === "ar" ? "ar-SY" : "en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date(y, m - 1, d));
+    el.innerHTML = "";
+    const b = document.createElement("b");
+    b.textContent = `${when}, ${selectedTime}`;
+    el.append(t("summary") + " ", b);
+    el.hidden = false;
   }
 
   function setLinks() {
@@ -63,6 +109,7 @@
       s1.textContent = wd.format(d); bb.textContent = md.format(d); s2.textContent = mo.format(d);
       b.addEventListener("click", () => {
         selectedDate = iso; selectedTime = null;
+        renderSummary();
         $$(".day", box).forEach((x) => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
         loadSlots(iso);
@@ -93,8 +140,9 @@
       box.innerHTML = `<p class="muted">${t("noSlots")}</p>`;
       return;
     }
-    times.forEach((tm) => {
+    times.forEach((tm, i) => {
       const b = document.createElement("button");
+      b.style.setProperty("--i", i);
       b.type = "button";
       b.className = "slot";
       b.textContent = tm;
@@ -104,6 +152,7 @@
         selectedTime = tm;
         $$(".slot", box).forEach((x) => x.setAttribute("aria-pressed", "false"));
         b.setAttribute("aria-pressed", "true");
+        renderSummary();
       });
       box.appendChild(b);
     });
@@ -143,6 +192,7 @@
     f.hidden = true;
     $("#done").hidden = false;
     $("#done").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#done").focus({ preventScroll: true });
   }
 
   $("#langBtn").addEventListener("click", () => {
@@ -151,6 +201,28 @@
     applyLang();
   });
   $("#bookForm").addEventListener("submit", submit);
+  function setupMotion() {
+    const bar = $(".topbar");
+    const onScroll = () => bar.classList.toggle("scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (!("IntersectionObserver" in window)) return;
+    const groups = [".section h2", ".section .lead", ".services li", ".steps", ".monogram", ".role", ".form", ".big-phone", ".contact-list li"];
+    const items = [];
+    groups.forEach((sel) => $$(sel).forEach((el, i) => {
+      el.classList.add("reveal");
+      if (sel === ".services li" || sel === ".contact-list li") el.style.setProperty("--d", `${(i % 4) * 90}ms`);
+      if (sel === ".section .lead") el.style.setProperty("--d", "180ms");
+      items.push(el);
+    }));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    items.forEach((el) => io.observe(el));
+  }
+
   setLinks();
   applyLang();
+  setupMotion();
 })();

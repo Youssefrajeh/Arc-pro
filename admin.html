@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>ARC · Appointments</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <style>
 .admin{padding:32px 0 64px;background:var(--tint);min-height:calc(100vh - 60px)}
@@ -32,13 +32,14 @@
 <body>
 <header class="topbar">
   <div class="wrap bar">
-    <a href="./" class="logo" aria-label="ARC"><img src="logo.svg" alt="" width="30" height="29"><span>RC</span></a>
+    <a href="./" class="logo" aria-label="ARC"><svg class="logo-mark" viewBox="0 0 52 50" width="30" height="29" aria-hidden="true"><path class="lm-peak" d="M4 46 L26 4 L48 46" pathLength="1"/><path class="lm-swing" d="M14 34 Q28 24 44 30" pathLength="1"/></svg><span class="logo-word" aria-hidden="true"><span class="logo-letter" style="--i:0">R</span><span class="logo-letter" style="--i:1">C</span></span></a>
     <nav class="nav">
       <button type="button" id="langBtn" class="lang"></button>
       <button type="button" id="logoutBtn" class="lang" hidden data-a="logout"></button>
     </nav>
   </div>
 </header>
+<script src="logo.js"></script>
 <main class="admin">
   <div class="wrap">
     <section id="loginBox" class="login" hidden>
