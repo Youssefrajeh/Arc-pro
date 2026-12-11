@@ -208,7 +208,7 @@
     onScroll();
 
     if (!("IntersectionObserver" in window)) return;
-    const groups = [".section h2", ".section .lead", ".services li", ".steps", ".monogram", ".role", ".form", ".big-phone", ".contact-list li"];
+    const groups = [".section h2", ".section .lead", ".services li", ".steps", ".about-logo", ".role", ".form", ".big-phone", ".contact-list li"];
     const items = [];
     groups.forEach((sel) => $$(sel).forEach((el, i) => {
       el.classList.add("reveal");

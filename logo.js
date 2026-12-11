@@ -1,6 +1,7 @@
 // Animated ARC logo: the A's peak draws in, R and C drop and squash,
 // the swing arc sweeps across and the letters flinch as it lands.
-// Same approach as the campus-hub wordmark (Web Animations API), looping continuously.
+// After that intro it keeps moving without ever hiding a letter, so it always reads "ARC".
+// Same approach as the campus-hub wordmark (Web Animations API).
 (function () {
   const logo = document.querySelector(".logo");
   if (!logo) return;
@@ -11,8 +12,9 @@
   const letters = Array.from(logo.querySelectorAll(".logo-letter"));
   if (!mark || !peak || !swing || letters.length !== 2 || typeof mark.animate !== "function") return;
 
-  // Plays back to back: a ~3.6 s performance, then a short hold before the next one
-  const CYCLE_MS = 5000;
+  // The intro plays once; then a short idle performance repeats back to back
+  const INTRO_MS = 4800;
+  const CYCLE_MS = 4200;
   let anims = [];
   let timer = null;
 
@@ -64,6 +66,33 @@
     );
   }
 
+  // A small hop with a squash on landing; the letter never leaves view
+  function hop(el, delay) {
+    return el.animate(
+      [
+        { transform: "none" },
+        { offset: 0.18, transform: "scale(1.1,.9)" },
+        { offset: 0.45, transform: "translateY(-28%) scale(.94,1.07)" },
+        { offset: 0.72, transform: "scale(1.08,.92)" },
+        { transform: "none" }
+      ],
+      { duration: 650, delay, easing: "ease-in-out" }
+    );
+  }
+
+  // The swing arc kicks up like a step, then settles back
+  function kick(el, delay) {
+    return el.animate(
+      [
+        { transform: "none" },
+        { offset: 0.4, transform: "rotate(-14deg)" },
+        { offset: 0.7, transform: "rotate(4deg)" },
+        { transform: "none" }
+      ],
+      { duration: 800, delay, easing: "ease-in-out" }
+    );
+  }
+
   function glow(el, delay) {
     return el.animate(
       [
@@ -75,7 +104,7 @@
     );
   }
 
-  function play() {
+  function intro() {
     anims.forEach((a) => a.cancel());
     const [r, c] = letters;
     const swingLands = 1500 + 650;
@@ -89,14 +118,28 @@
       startle(c, swingLands + 60, 1.4),
       glow(mark, swingLands + 900)
     ];
-    timer = setTimeout(play, CYCLE_MS);
+    timer = setTimeout(idle, INTRO_MS);
+  }
+
+  function idle() {
+    anims.forEach((a) => a.cancel());
+    const [r, c] = letters;
+    anims = [
+      kick(swing, 0),
+      settle(mark, 250),
+      hop(r, 450),
+      hop(c, 580),
+      startle(c, 1250, 1),
+      glow(mark, 1500)
+    ];
+    timer = setTimeout(idle, CYCLE_MS);
   }
 
   // Do not keep replaying while the tab is hidden
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { clearTimeout(timer); timer = null; }
-    else if (!timer) play();
+    else if (!timer) idle();
   });
 
-  play();
+  intro();
 })();
